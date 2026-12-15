@@ -1,16 +1,43 @@
-# STOCKIFY (syllabus version)
+# STOCKIFY
 
-Inventory management project for XAMPP, written with only the PHP techniques taught in the course
-handout (`PHP Handout.pdf`, sections 1 to 10). No JSON, no sessions, no external API.
+STOCKIFY is an inventory management system for a small store. It keeps track of products,
+categories and suppliers, records stock coming in and going out, flags the products that are at or
+below their minimum stock, and reports the value of the inventory. It is written in PHP, stores
+everything in MySQL, and runs on XAMPP.
 
-Every screen is one PHP file. A form posts to the same page, the page checks
-`$_SERVER['REQUEST_METHOD'] == 'POST'`, validates the values, runs a prepared INSERT / UPDATE / DELETE,
-then sends the browser back to the list with `header("Location: ...")`.
+The project was built as the required project for **Web Applications**, a course taken in the third
+year of the Software Engineering department of the Faculty of Computers and Information, Mansoura
+University. It was completed and submitted for that course. Seven students built it together, and
+their names are at the end of this document.
 
-The only JavaScript is `assets/js/app.js`, which runs in the browser only: it opens the mobile menu,
-shows quantity x unit price while typing, and asks before a delete. It never calls the server.
+The code uses only the PHP techniques the course handout covers (`PHP Handout.pdf`, sections 1
+to 10). There is no JSON API, no sessions and no external API. The only JavaScript is
+`assets/js/app.js`, and it runs in the browser only: it opens the mobile menu, shows quantity x unit
+price while typing, asks before a delete, and shows how many units the chosen product has in the
+stock form. It never calls the server.
 
-## 1. Setup on XAMPP
+## What the project does
+
+The application has eight screens in the menu: Dashboard, Products, Categories, Suppliers, Stock
+Management, Low Stock, Reports and About.
+
+- **Dashboard** shows six counters and the last eight stock movements.
+- **Products** lists the products, with a search box, a category filter and a delete link.
+- **Categories** adds, edits and deletes categories and shows how many products use each one.
+- **Suppliers** does the same for suppliers.
+- **Stock Management** records stock coming in and stock going out, and lists the last ten
+  movements.
+- **Low Stock** lists the products at or below their minimum stock.
+- **Reports** shows the total value of the inventory and the value of each product.
+- **About** gives the project information.
+
+`add_product.php`, `edit_product.php` and `stock_history.php` are the small extra pages the Products
+and Stock Management screens link to, the same way the handout splits the table page from
+`register.php`, `updateUser.php` and `delete.php`. `add_product.php` inserts a new product,
+`edit_product.php` updates one product (`?id=`), and `stock_history.php` lists the last 100
+movements.
+
+## Setting it up on XAMPP
 
 1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 2. Copy the `STOCKIFY` folder into `C:\xampp\htdocs\STOCKIFY`.
@@ -24,7 +51,7 @@ Do not open the files by double-clicking them. PHP only runs through Apache, so 
 If your MySQL password is not empty, change the second line of `config/pdo.php`:
 the user is `root` and the password is `""` by default on XAMPP.
 
-## 2. Files
+## File layout
 
 | File | What it does |
 | --- | --- |
@@ -47,14 +74,12 @@ the user is `root` and the password is `""` by default on XAMPP.
 | `assets/css/style.css` | The dark theme (same file, plus one small media-query at the end) |
 | `database/stockify.sql` | Database, tables and seed data (unchanged) |
 
-The eight screens in the menu are Dashboard, Products, Categories, Suppliers, Stock Management,
-Low Stock, Reports and About. `add_product.php`, `edit_product.php` and `stock_history.php` are the
-small extra pages the Products and Stock Management screens link to, the same way the handout splits
-the table page from `register.php`, `updateUser.php` and `delete.php`.
+## How the screens map to the course material
 
-## 3. Which handout section each screen follows
+Each file was built from a particular part of the handout, and the table shows which part each one
+puts to work. The section numbers are the ones in `PHP Handout.pdf`.
 
-| Screen / file | Handout section |
+| Screen / file | Course material applied |
 | --- | --- |
 | `config/pdo.php` | 8 - Connecting with PDO |
 | `includes/header.php`, `includes/footer.php` | 6 - include and require |
@@ -73,14 +98,19 @@ the table page from `register.php`, `updateUser.php` and `delete.php`.
 Security rules used (section 10): prepared statements with `?` placeholders for every value from the
 user, `htmlspecialchars()` on everything printed on the page, and no passwords stored in this project.
 
-## 4. What was removed from the first version
+## Design decisions
+
+Every screen is one PHP file, and every action happens in one request per page. A form posts to the
+same page, the page checks `$_SERVER['REQUEST_METHOD'] == 'POST'`, validates the values, runs a
+prepared INSERT / UPDATE / DELETE, then sends the browser back to the list with
+`header("Location: ...")`.
 
 The first version had a JSON API. That is gone: no `fetch`, no `controllers/`, no JSON responses,
 no `includes/security.php` or `api_helpers.php`, no `session_start`, no CSRF tokens, no PDO
 transactions and no row locking. Everything now happens in one request per page. The one JavaScript
 file left is `assets/js/app.js`, and it never calls the server.
 
-## 5. Notes
+## Notes
 
 - Delete links ask for confirmation first: `onclick="return confirm('...')"` (section 9).
 - A category or supplier that still has products cannot be deleted; the page says so instead of
@@ -88,11 +118,11 @@ file left is `assets/js/app.js`, and it never calls the server.
 - The SKU and the category name are UNIQUE in the database, so those pages check for a duplicate
   before inserting.
 - Numbers are typed as `<input type="number">` and checked again in PHP before the query runs.
-- `style.css` is the same file as before, with one small media-query added at the end: without
-  JavaScript the menu button cannot open the sidebar on a phone, so the sidebar simply stays visible
-  there. The desktop look is untouched.
+- `style.css` is the same file as before, with one small media-query added at the end: if JavaScript
+  is unavailable the menu button cannot open the sidebar on a phone, so the sidebar simply stays
+  visible there. The desktop look is untouched.
 
-## 6. If something does not work
+## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
@@ -103,7 +133,9 @@ file left is `assets/js/app.js`, and it never calls the server.
 | `Access denied for user 'root'` | Your MySQL password is not empty; set it in `config/pdo.php` |
 | The page has no colours | Bootstrap loads from the internet, so stay online, or download Bootstrap locally |
 
-## 7. Team
+## Team
+
+The seven students who built the project:
 
 - Ahmed Yasser Attia Mohamed
 - Ziad Sherif Mohamed Ali
