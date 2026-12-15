@@ -5,6 +5,7 @@ categories and suppliers, records stock coming in and going out, flags the produ
 below their minimum stock, and reports the value of the inventory. It is written in PHP, stores
 everything in MySQL, and runs on XAMPP.
 
+A live demo of this project is running at https://stockify-ahmed.infinityfreeapp.com/ - the dashboard, product list, stock movements, low stock and reports all work there against a seeded copy of the database.
 The project was built as the required project for **Web Applications**, a course taken in the third
 year of the Software Engineering department of the Faculty of Computers and Information, Mansoura
 University. It was completed and submitted for that course. Seven students built it together, and
