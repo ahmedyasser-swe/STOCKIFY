@@ -101,10 +101,10 @@ responses, no PDO transactions and no row locking. Everything now happens in one
 
 ## 7. Team
 
-- Ahmed Yasser Attia
+- Ahmed Yasser Attia Mohamed
 - Ziad Sherif Mohamed Ali
 - Ahmed Ali Bahy El-Din Ashour
-- Ibrahim Mohamed El-Sherif
+- Ibrahim Mohamed Abdel Moneim El-Sherif
 - Ahmed Hamdy El-Azb
 - Mohamed Samir El-Shehat
 - Mostafa Saad Mostafa El-Gendy
