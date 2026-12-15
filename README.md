@@ -1,11 +1,14 @@
 # STOCKIFY (syllabus version)
 
 Inventory management project for XAMPP, written with only the PHP techniques taught in the course
-handout (`PHP Handout.pdf`, sections 1 to 10). No JavaScript, no JSON, no sessions.
+handout (`PHP Handout.pdf`, sections 1 to 10). No JSON, no sessions, no external API.
 
 Every screen is one PHP file. A form posts to the same page, the page checks
 `$_SERVER['REQUEST_METHOD'] == 'POST'`, validates the values, runs a prepared INSERT / UPDATE / DELETE,
 then sends the browser back to the list with `header("Location: ...")`.
+
+The only JavaScript is `assets/js/app.js`, which runs in the browser only: it opens the mobile menu,
+shows quantity x unit price while typing, and asks before a delete. It never calls the server.
 
 ## 1. Setup on XAMPP
 
@@ -72,9 +75,10 @@ user, `htmlspecialchars()` on everything printed on the page, and no passwords s
 
 ## 4. What was removed from the first version
 
-The first version had a JSON API. That is gone: no `fetch`, no `controllers/`, no `assets/js/`,
-no `includes/security.php` or `api_helpers.php`, no `session_start`, no CSRF tokens, no JSON
-responses, no PDO transactions and no row locking. Everything now happens in one request per page.
+The first version had a JSON API. That is gone: no `fetch`, no `controllers/`, no JSON responses,
+no `includes/security.php` or `api_helpers.php`, no `session_start`, no CSRF tokens, no PDO
+transactions and no row locking. Everything now happens in one request per page. The one JavaScript
+file left is `assets/js/app.js`, and it never calls the server.
 
 ## 5. Notes
 
