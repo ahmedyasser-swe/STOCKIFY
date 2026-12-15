@@ -101,10 +101,10 @@ responses, no PDO transactions and no row locking. Everything now happens in one
 
 ## 7. Team
 
-- أحمد ياسر عطية
-- زياد شريف محمد علي
-- أحمد علي بهي الدين عاشور
-- إبراهيم محمد الشريف
-- أحمد حمدي العزب
-- محمد سمير الشحات
-- مصطفى سعد مصطفي الجندي
+- Ahmed Yasser Attia
+- Ziad Sherif Mohamed Ali
+- Ahmed Ali Bahy El-Din Ashour
+- Ibrahim Mohamed El-Sherif
+- Ahmed Hamdy El-Azb
+- Mohamed Samir El-Shehat
+- Mostafa Saad Mostafa El-Gendy
